@@ -54,7 +54,11 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
      chezmoi decrypt "$HOME\.local\share\chezmoi\misc\smartgit.lic.age" --output "$HOME\Downloads\smartgit.lic"
      ```
    - Copy the Equalizer APO files from [misc/equalizer-apo](misc/equalizer-apo) into `C:\Program Files\EqualizerAPO\config`.
-   - Restore Technitium's settings and install its watchdog following [the guide](misc/technitium/README.md).
+   - Technitium
+      - Restore its settings and install its watchdog following [the guide](misc/technitium/README.md).
+      - Set the desktop's IPv4 DNS to `127.0.0.1` and its IPv6 DNS to `::1` and `::`. Don't disable IPv6.
+      - Set the phones' DNS to the desktop's IPv4 address only.
+      - Check that UDP port 53 is open in the desktop's firewall.
    - Apply the registry tweaks
       - [Disable Cortana.reg](misc/Disable-Cortana.zip)
       - [Remove 3D Objects Folder (64-bit Windows).reg](misc/Remove-3D-Objects-Folder.zip)
