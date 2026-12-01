@@ -1,0 +1,12 @@
+# ML4W-owned paths (BOUNDARY.md), ignored on every OS
+{{- range concat .ml4w.symlinked .ml4w.written }}
+{{ . }}
+{{ . }}/**
+{{- end }}
+
+{{- if ne .chezmoi.os "windows" }}
+
+# Windows only
+**/*.ps1
+.chezmoiscripts/windows/**
+{{- end }}

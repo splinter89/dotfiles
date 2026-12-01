@@ -1,0 +1,11 @@
+# Decrypts the passphrase-protected age identity once, so chezmoi can decrypt files
+$ErrorActionPreference = 'Stop'
+$key = '{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt'
+if (Test-Path $key) { exit 0 }
+
+New-Item -ItemType Directory -Force (Split-Path $key) | Out-Null
+chezmoi age decrypt --output $key --passphrase '{{ .chezmoi.workingTree }}/key.txt.age'
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+# Only the current user can read the key
+icacls $key /inheritance:r /grant:r "${env:USERNAME}:F" | Out-Null

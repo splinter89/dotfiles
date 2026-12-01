@@ -1,0 +1,65 @@
+# Paths under $HOME that ML4W owns, from the tables in BOUNDARY.md.
+# .chezmoiignore ignores every entry and everything under it.
+ml4w:
+  # Symlinked into ~/ and ~/.config/ from dotfiles/ in the ML4W repo
+  symlinked:
+    - .bashrc
+    - .zshrc
+    - .gtkrc-2.0
+    - .Xresources
+    - .config/bashrc
+    - .config/btop
+    - .config/fastfetch
+    - .config/fish
+    - .config/gtk-3.0
+    - .config/gtk-4.0
+    - .config/hypr
+    - .config/kitty
+    - .config/matugen
+    - .config/ml4w
+    - .config/ml4w-dotfiles-settings
+    - .config/ohmyposh
+    - .config/qt6ct
+    - .config/quickshell
+    - .config/rofi
+    - .config/swaync
+    - .config/vim
+    - .config/walker
+    - .config/waybar
+    - .config/wlogout
+    - .config/xsettingsd
+    - .config/zshrc
+    - .config/chromium-flags.conf
+    - .config/edge-flags.conf
+  # Written as real files by ML4W setup scripts, helper installers, and ML4W at runtime
+  written:
+    - .mydotfiles
+    - .config/ml4w-dotfiles-installer
+    - .local/bin/ml4w-dotfiles-installer
+    - .local/share/ml4w-dotfiles-installer
+    - .local/state/ml4w-dotfiles-installer
+    - .local/bin/oh-my-posh
+    - .local/bin/ml4w-dotfiles-settings
+    - .local/share/ml4w-dotfiles-settings
+    - .local/share/quickshell-overview
+    - .local/share/hypr-app-switcher
+    - .local/bin/ml4w-dock
+    - .local/share/ml4w-dock
+    - .config/ml4w-dock
+    - .local/bin/ml4w-powermenu
+    - .local/share/ml4w-powermenu
+    - .config/ml4w-powermenu
+    - .local/bin/ml4w-walker
+    - .local/share/ml4w-walker
+    - .local/state/ml4w-walker
+    - .cache/ml4w-walker
+    - .config/elephant
+    - .local/share/icons/kora
+    - .local/share/icons/kora-pgrey
+    - .local/share/icons/Bibata-Modern-Amber
+    - .local/share/icons/Bibata-Modern-Classic
+    - .local/share/icons/Bibata-Modern-Ice
+    - .local/state/ml4w-os-hyprland
+    - .cache/ml4w
+    - .config/user-dirs.dirs
+    - .config/user-dirs.locale

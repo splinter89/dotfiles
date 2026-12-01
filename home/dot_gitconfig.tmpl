@@ -1,0 +1,66 @@
+[user]
+	email = {{ .email }}
+	name = {{ .name }}
+[merge]
+	ff = false
+{{- if eq .chezmoi.os "windows" }}
+	guitool = bc
+{{- end }}
+[pull]
+	rebase = true
+[fetch]
+	prune = false
+[rebase]
+	autoStash = false
+	autosquash = false
+	updateRefs = false
+[init]
+	defaultBranch = main
+[alias]
+	aliases = "!git config --get-regexp '^alias\\.' | sed -E 's/^alias\\.([^ ]+) /\\x1b[31m\\1\\x1b[0m = /'"
+	am = commit --amend --no-edit
+	b = checkout -b
+	c = checkout
+	cm = commit -m
+	d = diff
+	del = branch -D
+	fuck = reset --hard HEAD
+	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)@%an%Creset' --abbrev-commit --date=relative
+	p = !git push origin "$(git symbolic-ref --short HEAD)"
+	r = rebase
+	ri = rebase -i
+	s = status -sb
+	staged = diff --cached
+	undo = reset HEAD~1 --mixed
+[commit]
+	gpgSign = false
+[gui]
+	pruneduringfetch = true
+[smartgit "submodule"]
+	fetchalways = false
+	update = true
+	initializenew = true
+[push]
+	recurseSubmodules = check
+[gc]
+	autoDetach = false
+{{- if eq .chezmoi.os "windows" }}
+[core]
+	editor = 'C:/Program Files/Notepad2/Notepad4.exe'
+	autocrlf = true
+[credential]
+	helper = manager
+[diff]
+	guitool = bc
+[difftool "bc"]
+	path = C:/Program Files/BComparePortable/BComparePortable.exe
+	cmd = \"C:/Program Files/BComparePortable/BComparePortable.exe\" \"$LOCAL\" \"$REMOTE\"
+[mergetool "bc"]
+	path = C:/Program Files/BComparePortable/BComparePortable.exe
+	cmd = \"C:/Program Files/BComparePortable/BComparePortable.exe\" \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
+[sequence]
+	editor = rebase-editor -c ,^r, -m ^! --
+{{- else }}
+[core]
+	editor = helix
+{{- end }}
