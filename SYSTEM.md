@@ -67,7 +67,7 @@ Do this **before** touching partitions. Keeping the Windows disk completely stab
    | Partition | Size | Type | Notes |
    |---|---|---|---|
    | EFI system partition | ~512 MB | FAT32 | mount at `/boot/efi`, flag `boot` (`esp`) — a **new** one on the WD drive, don't try to reuse Windows' ESP on the Samsung |
-   | Root | remaining space | Btrfs | mount at `/`, format it. Calamares' Btrfs install creates `@` (`/`), `@home`, `@cache` and `@log` by itself |
+   | Root | remaining space | Btrfs | mount at `/`, format it. Calamares' Btrfs install creates `@` (`/`), `@home`, `@cache`, and `@log` by itself |
 
    No separate swap partition — zram covers swap, since hibernation isn't being set up here (checked in Phase 5). Double-check the target disk by size/model before confirming (Samsung vs WD) — this step only needs to be destructive to the WD drive.
 4. In the desktop-selection screen, pick **Base** (top of the list) — a real no-desktop option, not Xfce. It skips desktop packages, theming, and config entirely, so there's nothing to strip out later once chezmoi sets up Hyprland. (The offline installer doesn't offer Base — only Xfce/KDE — which is why online install is needed here.)
@@ -76,7 +76,7 @@ Do this **before** touching partitions. Keeping the Windows disk completely stab
 
 ## Phase 5 — Add your extra Btrfs subvolumes
 
-Calamares already creates `@`, `@home`, `@cache` and `@log` automatically when Btrfs is selected as the root filesystem. What's missing is `@home_cache`, `@home_containers`, and `@snapshots`. Do this right after first boot, before the home directory fills up.
+Calamares already creates `@`, `@home`, `@cache`, and `@log` automatically when Btrfs is selected as the root filesystem. What's missing is `@home_cache`, `@home_containers`, and `@snapshots`. Do this right after first boot, before the home directory fills up.
 
 1. Confirm what Calamares made: `sudo btrfs subvolume list -t /`, `findmnt -t btrfs`, `cat /etc/fstab`. The mount options used throughout are just `noatime,compress=zstd` — nothing else needs to be written explicitly ([`ssd`, `discard=async`, `space_cache=v2`](https://wiki.archlinux.org/title/Btrfs#Mount_options) show up on their own via kernel/device detection). If any line has `subvolid=`, drop that option: it pins an ID that changes when `@` is restored.
 2. [Create the subvolumes](https://wiki.archlinux.org/title/Btrfs#Subvolumes) at the top level (`@snapshots` gets mounted later, in step 7, after Snapper's own setup is out of the way):
@@ -167,7 +167,7 @@ Not required for dual-boot to work on its own, but this guide carries it through
 sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=EndeavourOS --modules="tpm" --disable-shim-lock
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
-   Under Secure Boot GRUB can't load extra modules at runtime, so everything it needs must be built into that image. If the menu, the Btrfs root or the Windows chainload entry fails, add modules to `--modules` (a reasonable first try: `tpm chain fat part_gpt btrfs search search_fs_uuid`) and reinstall. If nothing works, turn Secure Boot off in firmware — Windows stays bootable via the firmware boot menu key either way.
+   Under Secure Boot GRUB can't load extra modules at runtime, so everything it needs must be built into that image. If the menu, the Btrfs root, or the Windows chainload entry fails, add modules to `--modules` (a reasonable first try: `tpm chain fat part_gpt btrfs search search_fs_uuid`) and reinstall. If nothing works, turn Secure Boot off in firmware — Windows stays bootable via the firmware boot menu key either way.
 7. In firmware, clear the Secure Boot keys / enter Setup Mode — a separate action from the OS Type switch, usually under a "Key Management" section (menu wording varies by vendor). Boot Linux with OS Type still on Other OS and confirm `sbctl status` now shows Setup Mode enabled.
 8. [`sudo sbctl create-keys && sudo sbctl enroll-keys -m -f`](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot#sbctl) — `-m` also enrolls Microsoft's keys so Windows keeps booting; `-f` keeps your firmware's built-in vendor keys (GPU option ROMs, and any 2023 Microsoft certificates your BIOS ships).
 9. [Sign GRUB and the kernel](https://github.com/Foxboron/sbctl#usage):
