@@ -1,11 +1,24 @@
 [user]
 	email = {{ .email }}
 	name = {{ .name }}
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[include]
+	path = ~/.config/git/delta-themes.gitconfig
+[delta]
+	features = mellow-barbet
+	dark = true
+	navigate = true
+	pager = less -R -+F
+	side-by-side = hunk,140
 [merge]
 	ff = false
-{{- if eq .chezmoi.os "windows" }}
-	guitool = bc
-{{- end }}
+	conflictStyle = diff3
+[merge "mergiraf"]
+	name = mergiraf
+	driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
 [pull]
 	rebase = true
 [fetch]
@@ -46,18 +59,10 @@
 	autoDetach = false
 {{- if eq .chezmoi.os "windows" }}
 [core]
-	editor = 'C:/Program Files/Notepad2/Notepad4.exe'
+	editor = notepad4
 	autocrlf = true
 [credential]
 	helper = manager
-[diff]
-	guitool = bc
-[difftool "bc"]
-	path = C:/Program Files/BComparePortable/BComparePortable.exe
-	cmd = \"C:/Program Files/BComparePortable/BComparePortable.exe\" \"$LOCAL\" \"$REMOTE\"
-[mergetool "bc"]
-	path = C:/Program Files/BComparePortable/BComparePortable.exe
-	cmd = \"C:/Program Files/BComparePortable/BComparePortable.exe\" \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
 [sequence]
 	editor = rebase-editor -c ,^r, -m ^! --
 {{- else }}

@@ -1,0 +1,5 @@
+FileTypesMan
+FindInFiles
+NVCleanstall
+ProcessExplorer
+Sideloadly

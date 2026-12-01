@@ -7,6 +7,13 @@
 {{- if ne .chezmoi.os "windows" }}
 
 # Windows only
+**/*.cmd
 **/*.ps1
 .chezmoiscripts/windows/**
+.config/autohotkey
+.config/autohotkey/**
+AppData
+AppData/**
+scoop
+scoop/**
 {{- end }}

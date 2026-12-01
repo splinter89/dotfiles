@@ -1,0 +1,10 @@
+readNotifications: [needsRestart-null]
+dontPublishNotifications: [update-check-infosmartgit-26.2-rc-null, credential.helper-null,
+  hosting-provider-could-be-configured-github.com-null, repositories-no-favorites-null,
+  update-check-channel-subscribe-polls-null, gc.autoDetach-null]
+dontPublishUntil-hosting-provider-could-be-configured-github.com-null: 0
+dontPublishUntil-update-check-infosmartgit-26.2-rc-null: 0
+dontPublishUntil-credential.helper-null: 0
+dontPublishUntil-repositories-no-favorites-null: 0
+dontPublishUntil-update-check-channel-subscribe-polls-null: 0
+dontPublishUntil-gc.autoDetach-null: 0

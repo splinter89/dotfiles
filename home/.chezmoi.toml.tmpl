@@ -10,6 +10,35 @@ encryption = "age"
     identity = "~/.config/chezmoi/key.txt"
     recipient = "age1pq143chcg3h9j75jhe463pvtav76adq3xje0wmt4xp4cz4lsyrrx75kfc3nhjfegaypqgn7r54d4rr4xwfh4r7wjxmus7cp6zreuze3ms5ys8ra55f36gdqss66tg4ye4dpsl638pyn5dl6xdafvwnc794kwr45nqpjzqn8e6n4jdt64vvuz64lywmnasamtc5ghsfmyevurhzq9rn4wgyje9rd6dpfd0xfe00spfc5sqnpx3daz9230faydd928v2p03nj629g2csukqvr9h90sstmxgswk7xfdf6uc7w9rsgqr3fchx8xua4aj4384gmn9vvmwka2yhyhcqt7kwg60hdendmtcynwc5ah0f95fpqh4p96pfljqk4m29r6efayz2t3wc0kradmxcjfnp6tpctmung3eqmzpunz0jzr33rs6ftxmkqvcane3208gp0k3pmf89xfjgxfl5rm4m484s7wlw3p0e4mdtm4cqth33hp9xu65yxk99yadgpqwtln5hdkx00mvxade0ra7yes84ecwy0k5r32l3ejus26vzuf6g55s0svx0tt2303f7m908467ussefg7s0dp6dwv86d3g0a2069xge7jvx8qjx0qf7yf5rvqu5chkjy8eg70wg9y2u9lr0gq5edtz957jc3xslzsw35tkhmedjftx2scz3ldlft7evzq3424hr8frda05rau9q4rllqdvlzgsqj2nhzt2g9e3s20vuz8h6cg52efrl3repfl79mk9krfxyes4lkrwv5g5rwnv3ss6ysh0apcne49q3utxl8txqtkahzfsxgxh8nxdeuw23dk570hlh9gvn34q4eu80k3wp355fn36evu9rpkvzwtjwc72kzwqm89nfgusjep7ruu28tvz7dpngcd089g2u5jgpq64tm5f3lnzjj3ffc6ph55p455jc5sktu8w2khn7jhqp2prewgs3d4vcug9pcauytescakud7hy490y04t7zg9gqrr262u2g96eyf24p93l243f7t75gqx555uyvvaxn4t7jdu3egu6zqp6lenw6rlwyzmw7wd48r4r05mev8ucwpu2s29s52vthzytk9kk7qn05473j8gn0r4hszh9sessrfp2kphejhadda3amzvfdjfs8kmts9ksh2gy9pw0fzg9c9r9dp3d03w5m33rnx8945ahwfhtcquwuqp5lzj2m8c0sclytsskutzkdwmryfelquz74ak8fxgphq5ffnqjjmxk7hspffnpzgqe7pjsnlfq4c0wu6uz2dghd6u92pgwz4sc0s49shv375jrdy6cq48jdevw505wy7sjx665n6urhrqgq94dda39wwttftc4j25vtv35krcxa5ju2km0rrcjnse6cks39dsqymjljr85xnwdsafawts533pyv9kq7ytye5j3sfxf3t4yjqds7sau6a0y47tr7r3j5kmttcqjp5spz672fwxyup6scw5cc0fxfgzkcav267fu5xqfxk9svldj774qs5wf4jhfjjvvgh9ryqx98py5422vc4m0jvrpusstrafznrv2j4prj9xs6rrh8r3cwywny4dp2l39w5tyvkr7m45w9map0mptw938aj3vzt8a3p8rv4dj6szkh8a6cq0qvktp6mt3x5u4wv3sfmdt8ppzk3evt78cfqdhsh0759axzyu5hrkjmqpq5v82ha5u9yutvcad2y84phcdptlyayzy4t4n5m9ns96enpe8ad9xf57tgmmn7udqvkrycwq3yj0pgeday05x94g59xgrkuvv6g3cg09xswglzmq7pn8gyzys70wghv7pf5knh9xksp8s0rgccvg779masf2e4ywgul92pntzahe3pknyjuwk97hy7d5qm9jlpktlx9qe8gceyh4rsgrqqdrd9npfteyhjwxfulatvn2ydh5"
 
+[diff]
+    pager = "delta"
+
+[edit]
+{{- if eq .chezmoi.os "windows" }}
+    command = "notepad4"
+{{- else }}
+    command = "helix"
+{{- end }}
+
+# 7z can't read a zip from stdin, so the listing goes through a temporary file
+[[textconv]]
+    pattern = "**/*.zip"
+{{- if eq .chezmoi.os "windows" }}
+    command = "powershell"
+    args = ["-NoProfile", "-Command", '$t = [IO.Path]::GetTempFileName(); $f = [IO.File]::OpenWrite($t); [Console]::OpenStandardInput().CopyTo($f); $f.Close(); 7z l -ba $t; Remove-Item $t']
+{{- else }}
+    command = "sh"
+    args = ["-c", 't=$(mktemp); cat > "$t"; 7z l -ba "$t"; rm -f "$t"']
+{{- end }}
+{{- if eq .chezmoi.os "windows" }}
+
+# notepad4 saves its settings as UTF-16, but delta only supports UTF-8
+[[textconv]]
+    pattern = "**/notepad4/*.ini"
+    command = "iconv"
+    args = ["-f", "UTF-16", "-t", "UTF-8"]
+{{- end }}
+
 [data]
     hostType = {{ $hostType | quote }}
     isLaptop = {{ hasSuffix "-laptop" $hostType }}

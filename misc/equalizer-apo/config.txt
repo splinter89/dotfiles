@@ -1,0 +1,2 @@
+Include: Logitech G PRO X 2 LIGHTSPEED ParametricEq.txt
+LoudnessCorrection: State 1 ReferenceLevel 0 ReferenceOffset 0 Attenuation 1.0

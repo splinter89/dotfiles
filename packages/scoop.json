@@ -1,0 +1,199 @@
+{
+    "buckets": [
+        {
+            "Name": "main",
+            "Source": "https://github.com/ScoopInstaller/Main.git",
+            "Updated": "2026-11-30T01:30:51-07:00",
+            "Manifests": 1732
+        },
+        {
+            "Name": "extras",
+            "Source": "https://github.com/ScoopInstaller/Extras",
+            "Updated": "2026-11-30T01:31:06-07:00",
+            "Manifests": 2479
+        },
+        {
+            "Name": "nerd-fonts",
+            "Source": "https://github.com/matthewjberger/scoop-nerd-fonts",
+            "Updated": "2026-11-26T16:37:52-07:00",
+            "Manifests": 367
+        }
+    ],
+    "apps": [
+        {
+            "Name": "7zip",
+            "Version": "26.06",
+            "Source": "main",
+            "Updated": "2026-11-08T19:22:11.1925957-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "age",
+            "Version": "1.3.2",
+            "Source": "extras",
+            "Updated": "2026-11-18T02:42:01.2681913-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "chezmoi",
+            "Version": "2.74.2",
+            "Source": "main",
+            "Updated": "2026-11-24T20:12:05.7877608-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "cmder",
+            "Version": "1.3.26",
+            "Source": "main",
+            "Updated": "2026-11-30T05:52:19.8027233-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "delta",
+            "Version": "0.23.0",
+            "Source": "main",
+            "Updated": "2026-11-30T03:14:58.96632-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "deno",
+            "Version": "2.9.8",
+            "Source": "main",
+            "Updated": "2026-10-23T23:34:48.8382858-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "difftastic",
+            "Version": "0.72.0",
+            "Source": "main",
+            "Updated": "2026-11-01T02:41:11.7406736-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "ffmpeg",
+            "Version": "9.1",
+            "Source": "main",
+            "Updated": "2026-11-24T20:12:12.8934368-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "FiraCode-NF",
+            "Version": "3.5.1",
+            "Source": "nerd-fonts",
+            "Updated": "2026-11-29T00:49:30.0863606-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "git",
+            "Version": "2.56.1",
+            "Source": "main",
+            "Updated": "2026-11-12T18:01:14.7615846-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "iconv",
+            "Version": "1.14-3",
+            "Source": "main",
+            "Updated": "2026-11-30T04:59:05.3002049-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "innounp",
+            "Version": "2.71.4",
+            "Source": "main",
+            "Updated": "2026-11-25T22:43:39.4925583-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "jq",
+            "Version": "1.8.2",
+            "Source": "main",
+            "Updated": "2026-11-12T19:49:14.149287-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "less",
+            "Version": "710",
+            "Source": "main",
+            "Updated": "2026-10-24T00:16:21.7597303-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "magpie",
+            "Version": "0.13.0",
+            "Source": "extras",
+            "Updated": "2026-11-30T06:50:22.5801041-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "mergiraf",
+            "Version": "0.20.0",
+            "Source": "main",
+            "Updated": "2026-11-30T03:49:41.1816263-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "Meslo-NF",
+            "Version": "3.5.1",
+            "Source": "nerd-fonts",
+            "Updated": "2026-11-29T00:49:47.6736653-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "notepad4",
+            "Version": "26.10r6392",
+            "Source": "extras",
+            "Updated": "2026-11-29T05:22:21.5910711-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "nu",
+            "Version": "0.117.0",
+            "Source": "main",
+            "Updated": "2026-11-12T18:03:42.7393437-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "nvm",
+            "Version": "2.0.1",
+            "Source": "main",
+            "Updated": "2026-11-25T22:43:47.9413048-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "oh-my-posh",
+            "Version": "33.4.1",
+            "Source": "main",
+            "Updated": "2026-11-26T04:15:05.3600755-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "ripgrep",
+            "Version": "16.0.0",
+            "Source": "main",
+            "Updated": "2026-11-24T20:12:20.0909696-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "smartgit",
+            "Version": "26.1.059",
+            "Source": "extras",
+            "Updated": "2026-11-24T20:12:49.2300508-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "windows-terminal",
+            "Version": "1.25.3131.0",
+            "Source": "extras",
+            "Updated": "2026-11-12T18:03:44.0365026-07:00",
+            "Info": ""
+        },
+        {
+            "Name": "yt-dlp",
+            "Version": "2026.11.23",
+            "Source": "main",
+            "Updated": "2026-11-24T20:12:50.6346947-07:00",
+            "Info": ""
+        }
+    ]
+}

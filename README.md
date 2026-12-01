@@ -23,6 +23,56 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
    In the "Welcome App" that opens on the first login, choose "Display Manager" to install SDDM with the ML4W theme, then reboot.
 6. Apply the remaining tweaks from [the ML4W fork.](https://github.com/splinter89/ml4w)
 
+## Fresh Windows machine
+
+1. Install [scoop](https://scoop.sh)
+2. Run chezmoi:
+   ```powershell
+   scoop install git chezmoi
+   chezmoi init --apply splinter89
+   ```
+   Enter the prompted values and the age passphrase. chezmoi imports the scoop buckets and apps from [packages/scoop.json](packages/scoop.json), then puts the configs in place.
+3. Install the other necessary apps by hand. These lists are for reference only:
+   - [packages/windows-portable.txt](packages/windows-portable.txt)
+   - [packages/winget-others.txt](packages/winget-others.txt)
+   - [packages/winget.json](packages/winget.json)
+4. Set up what chezmoi doesn't apply by itself:
+   - Cursor [Bibata-Modern-Ice-Windows.zip](https://github.com/ful1e5/Bibata_Cursor/)
+   - AutoHotkey
+      - Download [VirtualDesktopAccessor.dll](https://github.com/Ciantic/VirtualDesktopAccessor/) into `~/.config/autohotkey`
+      - Start AutoHotkey at login:
+        ```powershell
+        Set-ItemProperty 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' autohotkey "`"$HOME\.config\autohotkey\autohotkey.ahk`""
+        ```
+   - Turn on "Run at startup" in Magpie's settings, which creates its scheduled task.
+   - Clone the Mindwtr tasks repo, which `~/.local/bin/mindwtr-git.ps1` backs up after each session:
+     ```powershell
+     git clone https://github.com/splinter89/mindwtr "$env:APPDATA\mindwtr"
+     ```
+   - Register SmartGit with the license, then delete the decrypted copy:
+     ```powershell
+     chezmoi decrypt "$HOME\.local\share\chezmoi\misc\smartgit.lic.age" --output "$HOME\Downloads\smartgit.lic"
+     ```
+   - Copy the Equalizer APO files from [misc/equalizer-apo](misc/equalizer-apo) into `C:\Program Files\EqualizerAPO\config`.
+   - Restore Technitium's settings and install its watchdog following [the guide](misc/technitium/README.md).
+   - Apply the registry tweaks
+      - [Disable Cortana.reg](misc/Disable-Cortana.zip)
+      - [Remove 3D Objects Folder (64-bit Windows).reg](misc/Remove-3D-Objects-Folder.zip)
+   - Install the Tampermonkey extension in Vivaldi and add the userscripts from `~/.local/share/browser/userscripts`. Its README lists the ones to keep disabled.
+   - qBittorrent
+      - Theme [Nightseed Alternative](https://github.com/Xtenso/qbittorrent-theme)
+      - IP filter from [ipfilter.app](https://www.ipfilter.app)
+
+### Refreshing the app lists
+
+After installing or removing apps, export scoop from nushell:
+
+```nu
+scoop export | save -f packages/scoop.json
+```
+
+Edit the winget lists by hand.
+
 ## References
 
 - [age](https://age-encryption.org)

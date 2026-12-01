@@ -1,0 +1,49 @@
+Acronis True Image
+AIDA64
+Alienware Command Center
+Aquantia AQtion Network Adapter Drivers
+Armoury Crate
+ASUS Motherboard
+AV1 Video Extension
+Avidemux
+Battlelog Web Plugins
+Discord
+Dropbox
+Effective File Search
+Equalizer APO
+ESET Security
+ESN Sonar
+FolderSizes
+HEIF Image Extension
+HEVC Video Extensions
+Intel Chipset Device Software
+Intel Hardware Accelerated Execution Manager
+Intel Management Engine Components
+Markpad
+Netflix
+NVIDIA Control Panel
+NVIDIA CUDA
+NVIDIA FrameView SDK
+NVIDIA Graphics Driver
+NVIDIA HD Audio Driver
+NVIDIA Nsight Systems
+NVIDIA Nsight Visual Studio Edition
+NVIDIA Tools Extension SDK
+NVIDIA USBC Driver
+Patriot Viper DRAM RGB
+Patriot Viper M2 SSD RGB
+qBittorrent
+Realtek Audio Control
+Realtek Audio Driver
+REDlauncher
+SideQuest
+SteamVR
+Technitium DNS Server
+Trident Z Lighting Control
+Universal Holtek RGB DRAM
+Vivaldi
+VP9 Video Extensions
+Web Media Extensions
+WebP Image Extension
+WinRAR
+XBOX Accessories

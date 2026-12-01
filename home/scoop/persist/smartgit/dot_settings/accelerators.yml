@@ -1,0 +1,6 @@
+global:
+- {action: fetch, keyStroke: CTRL+ARROW_DOWN}
+- {action: goto-next-diff, keyStroke: CTRL+2}
+- {action: goto-previous-diff, keyStroke: CTRL+1}
+- {action: push, keyStroke: CTRL+ARROW_UP}
+- {action: reset}

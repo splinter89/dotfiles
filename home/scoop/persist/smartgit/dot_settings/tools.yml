@@ -1,0 +1,67 @@
+tools:
+- id: openFile
+  name: Open File
+  fileStarter: {command: '${smartGitDir}\bin\open.exe', parameters: '${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: true
+- id: openInExplorer
+  name: Open in Explorer
+  fileStarter: {command: explorer.exe, parameters: '/e, ${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: false
+- id: openInCmd
+  name: Open in Terminal
+  fileStarter: {command: cmd.exe, parameters: '/c start pushd ${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: false
+- id: openInPowershell
+  name: Open in Powershell
+  fileStarter: {command: cmd.exe, parameters: '/c start powershell.exe -noexit -command
+      Set-Location -literalPath ''${filePath}'''}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: false
+- id: openGitShell
+  name: Open in Git-Shell
+  fileStarter: {command: '${gitDir}\git-bash.exe', parameters: '--cd=${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: false
+- id: revealInExplorer
+  name: Reveal in Explorer
+  fileStarter: {command: explorer.exe, parameters: '/select, ${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+- id: editInNotepad
+  name: Edit
+  fileStarter: {command: 'C:\Users\splin\scoop\apps\notepad4\current\Notepad4.exe',
+    parameters: '${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: true
+- name: RESET MIXED
+  keystroke: CTRL+R
+  fileStarter: {command: git.exe, parameters: reset --mixed HEAD^}
+  useForOpen: false
+  waitUntilFinished: false
+  filePattern: '*'
+  requiresConfirmation: true
+  confirmationMessage: Reset mixed to HEAD^?
+- name: REBASE INTERACTIVE
+  fileStarter: {command: wt.exe, parameters: '-d "${repositoryRootPath}" pwsh -NoProfile
+      -File "C:\Users\splin\.local\bin\smartgit-rebase.ps1" ${commit}'}
+  useForOpen: false
+  waitUntilFinished: false
+  filePattern: '*'
+  forRefsNotShas: false
+manuallyDeletedIds: []

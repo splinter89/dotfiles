@@ -1,0 +1,9 @@
+# Installs the scoop buckets and apps from packages/scoop.json. Re-runs when the list changes.
+# packages/scoop.json hash: {{ include (joinPath .chezmoi.workingTree "packages/scoop.json") | sha256sum }}
+$ErrorActionPreference = 'Stop'
+scoop import '{{ joinPath .chezmoi.workingTree "packages/scoop.json" }}'
+
+# Post-install steps from the scoop manifest notes
+$apps = '{{ .chezmoi.homeDir }}/scoop/apps'
+reg import "$apps/windows-terminal/current/install-context.reg"
+nu "$apps/nu/current/register-core-plugins.nu"
