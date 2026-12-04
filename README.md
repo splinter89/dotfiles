@@ -79,6 +79,9 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
    - qBittorrent
       - Theme [Nightseed Alternative](https://github.com/Xtenso/qbittorrent-theme)
       - IP filter from [ipfilter.app](https://www.ipfilter.app)
+   - Zed editor
+      - Font "DankMono Nerd Font" from [saifulapm/my-fonts](https://github.com/saifulapm/my-fonts)
+      - Extension "LaTeX" from [rzukic/zed-latex](https://github.com/rzukic/zed-latex)
 
 ### Refreshing the app lists
 

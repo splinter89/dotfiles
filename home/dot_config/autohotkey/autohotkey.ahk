@@ -15,7 +15,7 @@ pMove := DllCall("GetProcAddress", "ptr", hVD, "astr", "MoveWindowToDesktopNumbe
 pCount := DllCall("GetProcAddress", "ptr", hVD, "astr", "GetDesktopCount", "ptr")
 pCreate := DllCall("GetProcAddress", "ptr", hVD, "astr", "CreateDesktop", "ptr")
 
-; Private working dir (WorkDir), placed by chezmoi
+; Private working dirs (TerminalDir, ZedDir), placed by chezmoi
 #Include *i %A_ScriptDir%\private.ahk
 
 
@@ -37,13 +37,13 @@ return
 
 
 ; Ctrl+Alt+T - terminal
-^!t::Run, C:\Windows\system32\cmd.exe, %WorkDir%
+^!t::Run, C:\Windows\system32\cmd.exe, %TerminalDir%
 
 ; F12 - quake terminal
-F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %WorkDir%
+F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %TerminalDir%
 
 ; Win+Enter - nushell in windows terminal
-#Enter::Run, wt, %WorkDir%
+#Enter::Run, wt, %TerminalDir%
 
 
 ; Win+O - obsidian
@@ -59,11 +59,15 @@ F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %WorkDir%
 
 
 ; Win+N - notepad
-#N::Run, notepad4
+#N::Run, C:\Users\splin\scoop\apps\notepad4\current\Notepad4.exe
 
 
 ; Win+S - smartgit
 #S::Run, C:\Users\splin\scoop\apps\smartgit\current\bin\smartgit.exe, C:\Users\splin\scoop\apps\smartgit\current\bin
+
+
+; Win+Z - zed
+#Z::Run, C:\Users\splin\scoop\apps\zed\current\Zed.exe, %ZedDir%
 
 
 ; Pause - pause and inc speed twice

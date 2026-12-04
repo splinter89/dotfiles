@@ -1,0 +1,187 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+//
+// Reference: https://www.youtube.com/watch?v=sK7HZ9ggdEk
+{
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+    "threads_sidebar": {
+      "auto_open": true,
+      "position": "right",
+    },
+  },
+  "agent_buffer_font_family": "DankMono Nerd Font",
+  "agent_buffer_font_size": 18,
+  "agent_ui_font_family": "DankMono Nerd Font",
+  "agent_ui_font_size": 18,
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000,
+    },
+  },
+  "auto_update": false,
+  "base_keymap": "JetBrains",
+  "buffer_font_family": "DankMono Nerd Font",
+  "buffer_font_size": 18,
+  "cli_default_open_behavior": "existing_window",
+  "close_on_file_delete": true,
+  "collaboration_panel": {
+    "button": false,
+  },
+  "debugger": {
+    "button": false,
+  },
+  "default_open_behavior": "existing_window",
+  "edit_predictions": {
+    "button": false,
+  },
+  "file_finder": {
+    "modal_max_width": "medium",
+  },
+  "format_on_save": "modifications_if_available",
+  "git": {
+    "inline_blame": {
+      "enabled": false,
+    },
+  },
+  "git_panel": {
+    "button": false,
+  },
+  "gutter": {
+    "min_line_number_digits": 0,
+    "runnables": false,
+  },
+  "horizontal_scroll_margin": 1,
+  "icon_theme": "Warm Charmed Icons",
+  "indent_guides": {
+    "enabled": false,
+  },
+  "line_ending": "prefer_crlf",
+  "lsp": {
+    "texlab": {
+      "binary": {
+        "path": "texlab.exe",
+        "arguments": [],
+      },
+      "settings": {
+        "texlab": {
+          "build": {
+            "executable": "tectonic",
+            "args": [
+              "-X",
+              "compile",
+              "%f",
+              "--synctex",
+              "--keep-logs",
+              "--keep-intermediates",
+              "--outdir",
+              "build",
+            ],
+            "onSave": true,
+            "forwardSearchAfter": true,
+            "auxDirectory": "build",
+            "logDirectory": "build",
+            "pdfDirectory": "build",
+          },
+          "forwardSearch": {
+            "executable": "SumatraPDF.exe",
+            "args": ["-reuse-instance", "%p", "-forward-search", "%f", "%l"],
+          },
+        },
+      },
+    },
+  },
+  "minimap": {
+    "show": "always",
+  },
+  "multi_cursor_modifier": "cmd_or_ctrl",
+  "outline_panel": {
+    "default_width": 300,
+    "indent_guides": {
+      "show": "never",
+    },
+  },
+  "project_panel": {
+    "default_width": 300,
+    "dock": "left",
+    "hide_root": true,
+    "indent_guides": {
+      "show": "never",
+    },
+    "scrollbar": {
+      "show": "never",
+    },
+  },
+  "restore_on_file_reopen": true,
+  "restore_on_startup": "last_session",
+  "reveal_if_open": true,
+  "scrollbar": {
+    "show": "never",
+  },
+  "session": {
+    "restore_unsaved_buffers": false,
+    "trust_all_worktrees": true,
+  },
+  "show_completions_on_input": false,
+  "tab_bar": {
+    "show": false,
+  },
+  "tab_size": 2,
+  "telemetry": {
+    "anthropic_retention": false,
+    "diagnostics": true,
+    "metrics": false,
+  },
+  "theme": {
+    "dark": "Aura Dark (Soft Text)",
+    "light": "One Light",
+    "mode": "dark",
+  },
+  "theme_overrides": {
+    "Aura Dark (Soft Text)": {
+      "border": "#15141C",
+      "border.variant": "#15141C",
+      "panel.background": "#15141C",
+      "panel.focused_border": "#4E466E",
+      "players": [
+        {
+          "cursor": "#BD9DFF",
+        },
+      ],
+      "search.active_match_background": "#61FFCAA0",
+      "search.match_background": "#FFCA8540",
+      "syntax": {
+        "comment": {
+          "font_style": "italic",
+        },
+        "comment.doc": {
+          "font_style": "italic",
+        },
+      },
+      "title_bar.background": "#15141C",
+    },
+  },
+  "terminal": {
+    "button": false,
+  },
+  "title_bar": {
+    "show_onboarding_banner": false,
+    "show_sign_in": false,
+    "show_user_menu": false,
+  },
+  "toolbar": {
+    "quick_actions": false,
+  },
+  "ui_font_family": "DankMono Nerd Font",
+  "ui_font_size": 18,
+  "vertical_scroll_margin": 1,
+  "when_closing_with_no_tabs": "keep_window_open",
+}
