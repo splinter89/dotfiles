@@ -7,6 +7,7 @@ $icon = '%SystemRoot%\System32\SHELL32.dll,299'
 
 $shortcuts = @(
     @{ Name = 'DIFF-DELTA'; Target = $wt; Arguments = "cmd /c $bin\diff-delta.cmd" }
+    @{ Name = 'DIFF-DELTA-FULL'; Target = $wt; Arguments = "--fullscreen cmd /c $bin\diff-delta.cmd" }
     @{ Name = 'DIFF-TASTIC'; Target = $wt; Arguments = "cmd /c $bin\difft.cmd" }
     @{ Name = 'RPA-PEEK'; Target = "$bin\rpa_peek.cmd"; Arguments = '' }
 )
