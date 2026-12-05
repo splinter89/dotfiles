@@ -41,6 +41,7 @@ These rules apply to all generated output (chat replies, files, commit messages,
 ## Files
 
 - Line endings: CRLF on Windows, LF on Linux.
+- By default, name new Markdown files in `UPPER_SNAKE_CASE.md`, for example `RELEASE_NOTES.md`, with no dashes, lowercase, or title case. Other instructions or the user's request can override this, for example with a file named after a ticket number or a yyyy-mm-dd date.
 - Files meant to be committed hold only final content: no TODO, placeholder, or "filled in later" text, and no references to temporary files.
 
 ## Sorting
