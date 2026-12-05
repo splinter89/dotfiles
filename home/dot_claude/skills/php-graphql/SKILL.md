@@ -17,12 +17,12 @@ For Docker, set `ARTISAN`, e.g. `ARTISAN="docker compose exec -T app php artisan
 
 Reading the diff:
 - Additions (new types, new fields, new optional arguments) are usually safe.
-- A non-empty diff is not automatically breaking, and an empty diff doesn't cover everything. Check the list below too.
+- A non-empty diff is not automatically breaking, and an empty diff doesn't prove the change is safe. Check the list below too.
 
 A change is breaking when any of these is true:
 - A config default that affects responses changed.
 - A field, type, enum value, or argument was removed or renamed.
-- A field became nullable in an input or non-nullable in an output, or changed type.
+- An input field or argument became non-nullable, an output field became nullable, or a field changed type.
 - A new required argument or required input field was added.
 - Error messages or error extensions that clients match on changed.
 - The response shape changed for an existing query (nesting, pagination type, ordering).
@@ -69,7 +69,7 @@ $this->assertCount(2, DB::getQueryLog());
 Work in this order:
 1. Get the exact query, variables, error JSON, and versions (PHP, Laravel, Lighthouse, webonyx/graphql-php).
 2. Reproduce it in a test (see above).
-3. Rule out a stale schema cache: `php artisan lighthouse:clear-schema-cache`. Schema edits that "don't apply" are usually this.
+3. Rule out a stale schema cache: `php artisan lighthouse:clear-schema-cache`. A stale cache is the usual cause when schema edits don't take effect.
 4. Get the real error: raise `LIGHTHOUSE_DEBUG` (with `APP_DEBUG=true`) so messages and traces aren't masked.
 5. Change one thing at a time and re-run:
    - Set `lighthouse.batchload_relations` to `false` to see if batch loading is involved.
@@ -80,4 +80,4 @@ Common causes:
 - "Directive not found": the directive class isn't in a registered namespace, or its name doesn't match (`FooDirective` for `@foo`).
 - Masked "Internal server error": debug flags are off. See step 4.
 - Passes locally, fails in CI: different dependency versions (e.g. a lowest-dependency CI run) or a cached schema in the CI image.
-- Unexpected nulls in nested fields: an authorization or batch-loading interaction. Toggle batch loading to confirm.
+- Unexpected nulls in nested fields: authorization checks that run differently under batch loading. Toggle batch loading to confirm.
