@@ -26,6 +26,12 @@ These rules apply to all generated output (chat replies, files, commit messages,
 - Prefer one-line `//` comments.
 - Don't end `//` comments with a period.
 
+## Evidence
+
+- Back every factual claim with evidence collected in this session: file contents, command output, docs, or search results. Checking is cheap, and a wrong claim costs the user time and attention.
+- Before stating a fact about the user's files, config, or system, read the file or run the command that shows it.
+- When a claim can't be checked, say so and mark it as unverified.
+
 ## Replies
 
 - Never reply with the single word "good." Say what was checked, done, or decided.
