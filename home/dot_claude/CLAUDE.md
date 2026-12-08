@@ -25,6 +25,27 @@ These rules apply to all generated output (chat replies, files, commit messages,
 
 - Prefer one-line `//` comments.
 - Don't end `//` comments with a period.
+- Group code with comments:
+  - A comment and the code it describes form one group: the comment goes directly above the line, the related lines, or the block it describes.
+  - Separate each group from the surrounding code with one blank line before and one after.
+  - Keep related lines under one comment together, with no blank lines between them.
+  - Inside a block, don't add a blank line right after the opening line or right before the closing line. Blank lines there only separate groups.
+
+```
+line1;
+
+// Something about the block
+if (condition) {
+    // Comment about line 2
+    line2;
+
+    // Comment about lines 3 and 4
+    line3;
+    line4;
+}
+
+line5;
+```
 
 ## Evidence
 
