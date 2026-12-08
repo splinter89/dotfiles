@@ -1,0 +1,28 @@
+#!/bin/sh
+# core.sshCommand for git: opens KeePassXC when the agent has no key, then runs ssh
+
+# Windows uses the Win32 OpenSSH, whose agent Git's bundled ssh can't reach
+if [ "$OS" = Windows_NT ]; then
+    ssh='/c/Program Files/OpenSSH/ssh.exe'
+    add='/c/Program Files/OpenSSH/ssh-add.exe'
+    keepassxc='/c/Program Files/KeePassXC/KeePassXC.exe'
+else
+    ssh=ssh
+    add=ssh-add
+    keepassxc=keepassxc
+fi
+
+# Exit code 1 means no identities, 2 means no agent
+if ! "$add" -l >/dev/null 2>&1; then
+    "$keepassxc" >/dev/null 2>&1 &
+
+    # Wait up to 60 s for KeePassXC to add the key after unlock
+    i=0
+    until "$add" -l >/dev/null 2>&1; do
+        i=$((i + 1))
+        [ "$i" -ge 60 ] && break
+        sleep 1
+    done
+fi
+
+exec "$ssh" "$@"

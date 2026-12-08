@@ -4,5 +4,8 @@ home/scoop/persist/cmder/vendor/conemu-maximus5/ConEmu.xml eol=lf
 home/scoop/persist/smartgit/dot_settings/*.yml eol=lf
 home/scoop/persist/windows-terminal/settings/*.json eol=lf
 
+# Shell scripts break on CRLF
+home/dot_local/bin/executable_git-ssh eol=lf
+
 # Notepad4 saves its settings as UTF-16, git stores them as UTF-8 so they diff as text
 home/scoop/persist/notepad4/*.ini text working-tree-encoding=UTF-16LE-BOM eol=crlf

@@ -45,9 +45,10 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
         Set-ItemProperty 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' autohotkey "`"$HOME\.config\autohotkey\autohotkey.ahk`""
         ```
    - Turn on "Run at startup" in Magpie's settings, which creates its scheduled task.
+   - SSH: [replace the built-in OpenSSH](SSH.md#replacing-the-built-in-openssh) and load the key from KeePassXC.
    - Clone the Mindwtr tasks repo, which `~/.local/bin/mindwtr-git.ps1` backs up after each session:
      ```powershell
-     git clone https://github.com/splinter89/mindwtr "$env:APPDATA\mindwtr"
+     git clone git@github.com:splinter89/mindwtr.git "$env:APPDATA\mindwtr"
      ```
    - Register SmartGit with the license, then delete the decrypted copy:
      ```powershell

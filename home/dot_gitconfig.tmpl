@@ -3,6 +3,9 @@
 	name = {{ .name }}
 [core]
 	pager = delta
+	sshCommand = {{ .chezmoi.homeDir }}/.local/bin/git-ssh
+[ssh]
+	variant = ssh
 [interactive]
 	diffFilter = delta --color-only
 [include]

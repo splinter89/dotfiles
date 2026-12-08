@@ -1,0 +1,16 @@
+Host github.com gist.github.com
+    User git
+
+# Last, because ssh uses the first value it finds for each option
+Host *
+    # IPv4 only, which makes git over SSH much faster with Bitbucket and GitLab
+    AddressFamily inet
+
+    # Hybrid post-quantum key exchange only, so a server without it fails instead of downgrading
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+
+    # Offer only this machine's key, which KeePassXC loads into the agent and ssh picks by its public key
+    IdentitiesOnly yes
+{{- if eq .chezmoi.os "windows" }}
+    IdentityFile ~/.ssh/desktop-ed25519.pub
+{{- end }}

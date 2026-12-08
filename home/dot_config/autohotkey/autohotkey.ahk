@@ -50,6 +50,10 @@ F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %WorkDir%
 #o::Run, "C:\Program Files\Obsidian\Obsidian.exe"
 
 
+; Win+K - keepassxc (instead of the Windows "Connect" panel)
+#k::Run, "C:\Program Files\KeePassXC\KeePassXC.exe"
+
+
 ; Win+M - mindwtr
 #M::Run, C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\splin\.local\bin\mindwtr-git.ps1", C:\Users\splin\AppData\Local\Mindwtr
 
