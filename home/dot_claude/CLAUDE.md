@@ -54,3 +54,8 @@ These rules apply to all generated output (chat replies, files, commit messages,
 
 - Sort lines alphabetically whenever there are 3 or more of them, for example CSS rules, imports, list items, and object keys.
 - Exception: keep the existing order when it carries meaning, for example cascade or override order, execution or dependency order, priority, numbered steps, or a prescribed structure such as a template's headings.
+
+## Plans
+
+- When the conversation involves a plan file made with `/plan-md`, and the skill's instructions aren't in context (for example after a compaction), read `~/.claude/skills/plan-md/SKILL.md` before the next step. Its rules hold for the whole life of the plan.
+- Whenever the plan's state changes (created, approved, a step done), record the plan file name, whether it's approved, and the implementation progress in project memory.
