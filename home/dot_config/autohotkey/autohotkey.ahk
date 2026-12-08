@@ -30,7 +30,7 @@ return
 
 ; Win+C - open browser, focus address bar
 #c::
-Run "C:\Users\splin\AppData\Local\Vivaldi\Application\vivaldi.exe"
+Run, "C:\Users\splin\AppData\Local\Vivaldi\Application\vivaldi.exe" --disable-features=PdfSearchify
 Sleep, 300
 Send, +{Tab}
 return
@@ -47,7 +47,7 @@ F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %WorkDir%
 
 
 ; Win+O - obsidian
-#o::Run "C:\Program Files\Obsidian\Obsidian.exe"
+#o::Run, "C:\Program Files\Obsidian\Obsidian.exe"
 
 
 ; Win+M - mindwtr

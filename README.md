@@ -62,7 +62,14 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
    - Apply the registry tweaks
       - [Disable Cortana.reg](misc/Disable-Cortana.zip)
       - [Remove 3D Objects Folder (64-bit Windows).reg](misc/Remove-3D-Objects-Folder.zip)
-   - Install the Tampermonkey extension in Vivaldi and add the userscripts from `~/.local/share/browser/userscripts`. Its README lists the ones to keep disabled.
+   - Vivaldi
+      - Install the Tampermonkey extension and add the userscripts from `~/.local/share/browser/userscripts`. Its README lists the ones to keep disabled.
+      - Block the OCR component that runs on PDFs. Close Vivaldi, then replace its `screen_ai` folder with a read-only file, so Vivaldi can't download the component again:
+        ```powershell
+        $p = "$env:LOCALAPPDATA\Vivaldi\User Data\screen_ai"
+        Remove-Item $p -Recurse -Force -ErrorAction SilentlyContinue
+        (New-Item $p -ItemType File).IsReadOnly = $true
+        ```
    - qBittorrent
       - Theme [Nightseed Alternative](https://github.com/Xtenso/qbittorrent-theme)
       - IP filter from [ipfilter.app](https://www.ipfilter.app)
