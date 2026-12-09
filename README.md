@@ -50,19 +50,16 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
      ```powershell
      git clone git@github.com:splinter89/mindwtr.git "$env:APPDATA\mindwtr"
      ```
-   - Register SmartGit with the license, then delete the decrypted copy:
-     ```powershell
-     chezmoi decrypt "$HOME\.local\share\chezmoi\misc\smartgit.lic.age" --output "$HOME\Downloads\smartgit.lic"
-     ```
-   - Copy the Equalizer APO files from [misc/equalizer-apo](misc/equalizer-apo) into `C:\Program Files\EqualizerAPO\config`.
+   - Register SmartGit with the license from `~/bunker/misc/smartgit.lic`.
+   - Copy the Equalizer APO files from `~/bunker/misc/equalizer-apo` into `C:\Program Files\EqualizerAPO\config`.
    - Technitium
-      - Restore its settings and install its watchdog following [the guide](misc/technitium/README.md).
+      - Restore its settings and install its watchdog following [the guide](home/private_bunker/misc/technitium/README.md).
       - Set the desktop's IPv4 DNS to `127.0.0.1` and its IPv6 DNS to `::1` and `::`. Don't disable IPv6.
       - Set the phones' DNS to the desktop's IPv4 address only.
       - Check that UDP port 53 is open in the desktop's firewall.
    - Apply the registry tweaks
-      - [Disable Cortana.reg](misc/Disable-Cortana.zip)
-      - [Remove 3D Objects Folder (64-bit Windows).reg](misc/Remove-3D-Objects-Folder.zip)
+      - [Disable Cortana.reg](home/private_bunker/misc/Disable-Cortana.zip)
+      - [Remove 3D Objects Folder (64-bit Windows).reg](home/private_bunker/misc/Remove-3D-Objects-Folder.zip)
    - Vivaldi
       - Install the Tampermonkey extension and add the userscripts from `~/.local/share/browser/userscripts`. Its README lists the ones to keep disabled.
       - Block the OCR component that runs on PDFs. Close Vivaldi, then replace its `screen_ai` folder with a read-only file, so Vivaldi can't download the component again:
