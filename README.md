@@ -57,6 +57,11 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
       - Set the desktop's IPv4 DNS to `127.0.0.1` and its IPv6 DNS to `::1` and `::`. Don't disable IPv6.
       - Set the phones' DNS to the desktop's IPv4 address only.
       - Check that UDP port 53 is open in the desktop's firewall.
+      - Add the addresses that Windows expects to `C:\Windows\System32\drivers\etc\hosts`. You must have admin rights to edit this file. Windows uses these addresses to check the internet connection. If these entries are not in the file, Windows reports "No Internet access" when it checks before Technitium starts at boot. The values come from `ActiveDnsProbeHost`, `ActiveDnsProbeContent`, and their `V6` variants in `HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet`:
+        ```
+        131.107.255.255     dns.msftncsi.com
+        fd3e:4f5a:5b81::1   dns.msftncsi.com
+        ```
    - Apply the registry tweaks
       - [Disable Cortana.reg](home/private_bunker/misc/Disable-Cortana.zip)
       - [Remove 3D Objects Folder (64-bit Windows).reg](home/private_bunker/misc/Remove-3D-Objects-Folder.zip)
