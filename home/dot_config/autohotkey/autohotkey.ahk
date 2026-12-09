@@ -58,6 +58,10 @@ F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %WorkDir%
 #M::Run, C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\splin\.local\bin\mindwtr-git.ps1", C:\Users\splin\AppData\Local\Mindwtr
 
 
+; Win+N - notepad
+#N::Run, notepad4
+
+
 ; Win+S - smartgit
 #S::Run, C:\Users\splin\scoop\apps\smartgit\current\bin\smartgit.exe, C:\Users\splin\scoop\apps\smartgit\current\bin
 

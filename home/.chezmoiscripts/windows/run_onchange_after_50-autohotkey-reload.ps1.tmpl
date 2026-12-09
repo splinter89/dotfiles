@@ -1,0 +1,9 @@
+# Reloads the AutoHotkey script when it changes. Running it again replaces the old instance because of #SingleInstance Force.
+# autohotkey.ahk hash: {{ include "dot_config/autohotkey/autohotkey.ahk" | sha256sum }}
+# private.ahk hash: {{ include "dot_config/autohotkey/encrypted_private.ahk.age" | sha256sum }}
+$ErrorActionPreference = 'Stop'
+
+# Only reloads a running instance, so a fresh setup doesn't start it before the manual steps
+if (Get-Process -Name 'AutoHotkey*' -ErrorAction SilentlyContinue) {
+    Start-Process -FilePath '{{ .chezmoi.homeDir }}/.config/autohotkey/autohotkey.ahk'
+}
