@@ -1,1 +1,9 @@
-{disabled: true}
+disabled: true
+codex:
+  presets:
+  - {id: sol-max-rolling, default: true}
+  - {id: luna-xhigh-rolling}
+claude:
+  presets:
+  - {id: sonnet-medium-rolling, default: true}
+  - {id: fable-max-rolling}

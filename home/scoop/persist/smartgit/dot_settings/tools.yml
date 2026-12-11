@@ -1,7 +1,15 @@
 tools:
 - id: openFile
-  name: Open File
+  name: Open file
   fileStarter: {command: '${smartGitDir}\bin\open.exe', parameters: '${filePath}'}
+  useForOpen: true
+  waitUntilFinished: false
+  filePattern: '*'
+  forFilesNotDirectories: true
+- id: editInNotepad
+  name: Edit in Notepad
+  fileStarter: {command: 'C:\Users\splin\scoop\apps\notepad4\current\Notepad4.exe',
+    parameters: '${filePath}'}
   useForOpen: true
   waitUntilFinished: false
   filePattern: '*'
@@ -15,22 +23,7 @@ tools:
   forFilesNotDirectories: false
 - id: openInCmd
   name: Open in Terminal
-  fileStarter: {command: cmd.exe, parameters: '/c start pushd ${filePath}'}
-  useForOpen: true
-  waitUntilFinished: false
-  filePattern: '*'
-  forFilesNotDirectories: false
-- id: openInPowershell
-  name: Open in Powershell
-  fileStarter: {command: cmd.exe, parameters: '/c start powershell.exe -noexit -command
-      Set-Location -literalPath ''${filePath}'''}
-  useForOpen: true
-  waitUntilFinished: false
-  filePattern: '*'
-  forFilesNotDirectories: false
-- id: openGitShell
-  name: Open in Git-Shell
-  fileStarter: {command: '${gitDir}\git-bash.exe', parameters: '--cd=${filePath}'}
+  fileStarter: {command: wt.exe, parameters: '-d "${filePath}"'}
   useForOpen: true
   waitUntilFinished: false
   filePattern: '*'
@@ -41,14 +34,6 @@ tools:
   useForOpen: true
   waitUntilFinished: false
   filePattern: '*'
-- id: editInNotepad
-  name: Edit
-  fileStarter: {command: 'C:\Users\splin\scoop\apps\notepad4\current\Notepad4.exe',
-    parameters: '${filePath}'}
-  useForOpen: true
-  waitUntilFinished: false
-  filePattern: '*'
-  forFilesNotDirectories: true
 - name: RESET MIXED
   keystroke: CTRL+R
   fileStarter: {command: git.exe, parameters: reset --mixed HEAD^}
@@ -64,4 +49,4 @@ tools:
   waitUntilFinished: false
   filePattern: '*'
   forRefsNotShas: false
-manuallyDeletedIds: []
+manuallyDeletedIds: [openInPowershell, openGitShell]
