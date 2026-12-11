@@ -7,8 +7,8 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
 
 ## Fresh Linux machine
 
-1. Install the base OS following [the system guide.](SYSTEM.md)
-2. Re-check [the ML4W boundary](BOUNDARY.md#refreshing-the-boundary) if needed.
+1. Install the base OS following [the system guide.](docs/SYSTEM.md)
+2. Re-check [the ML4W boundary](docs/BOUNDARY.md#refreshing-the-boundary) if needed.
 3. Run `chezmoi`:
    ```bash
    sudo pacman -S --needed git chezmoi age
@@ -45,7 +45,7 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
         Set-ItemProperty 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' autohotkey "`"$HOME\.config\autohotkey\autohotkey.ahk`""
         ```
    - Turn on "Run at startup" in Magpie's settings, which creates its scheduled task.
-   - SSH: [replace the built-in OpenSSH](SSH.md#replacing-the-built-in-openssh) and load the key from KeePassXC.
+   - SSH: [replace the built-in OpenSSH](docs/SSH.md#replacing-the-built-in-openssh) and load the key from KeePassXC.
    - Clone the Mindwtr tasks repo, which `~/.local/bin/mindwtr-git.ps1` backs up after each session:
      ```powershell
      git clone git@github.com:splinter89/mindwtr.git "$env:APPDATA\mindwtr"

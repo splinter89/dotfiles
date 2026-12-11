@@ -1,4 +1,4 @@
-# Paths under $HOME that ML4W owns, from the tables in BOUNDARY.md.
+# Paths under $HOME that ML4W owns, from the tables in docs/BOUNDARY.md.
 # .chezmoiignore ignores every entry and everything under it.
 ml4w:
   # Symlinked into ~/ and ~/.config/ from dotfiles/ in the ML4W repo

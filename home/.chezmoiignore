@@ -1,4 +1,4 @@
-# ML4W-owned paths (BOUNDARY.md), ignored on every OS
+# ML4W-owned paths (docs/BOUNDARY.md), ignored on every OS
 {{- range concat .ml4w.symlinked .ml4w.written }}
 {{ . }}
 {{ . }}/**
