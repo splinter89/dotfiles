@@ -32,6 +32,7 @@ alias la = ls -la
 alias ll = ls -l
 alias yt = yt-dlp --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
 alias yt-1440 = yt -f "bv*[height<=1440]+ba"
+alias yt-subs = yt --skip-download --write-sub --sub-format "srt" --sub-langs "all,-live_chat"
 
 # SHA-256 of one file, or a table of hashes for several
 def sha256 [...files: path] {
