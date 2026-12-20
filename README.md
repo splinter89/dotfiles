@@ -52,6 +52,9 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
      ```
    - Register SmartGit with the license from `~/bunker/misc/smartgit.lic`.
    - Copy the Equalizer APO files from `~/bunker/misc/equalizer-apo` into `C:\Program Files\EqualizerAPO\config`.
+   - Notepad4 in `C:\Program Files\Notepad2`
+      - To install or update, download the 64-bit zip from [scoop's manifest](https://github.com/ScoopInstaller/Extras/blob/master/bucket/notepad4.json) and check its hash, then copy its files except `*.ini-default`.
+      - After the first install, hardlink its settings to scoop's copy with [link-settings.ps1](home/private_bunker/misc/notepad4/link-settings.ps1).
    - Technitium
       - Restore its settings and install its watchdog following [the guide](home/private_bunker/misc/technitium/README.md).
       - Set the desktop's IPv4 DNS to `127.0.0.1` and its IPv6 DNS to `::1` and `::`. Don't disable IPv6.
