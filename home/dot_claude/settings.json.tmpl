@@ -1,9 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "model": "opus",
-  "effortLevel": "medium",
-  "askUserQuestionTimeout": "never",
-  "outputStyle": "Concise",
   "cleanupPeriodDays": 365,
   "env": {
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
@@ -12,10 +8,7 @@
     "commit": "",
     "pr": ""
   },
-  "autoCompactWindow": 1000000,
-  "idleCompaction": false,
   "permissions": {
-    "defaultMode": "default",
     "allow": [
       "Bash(git status:*)",
       "Bash(git diff:*)",
@@ -37,8 +30,17 @@
       "Read(**/credentials*)",
       "Read(**/key.txt)",
       "Read(~/.config/chezmoi/key.txt)"
-    ]
+    ],
+    "defaultMode": "default"
   },
+  "model": "opus",
+{{- if eq .chezmoi.os "windows" }}
+  "statusLine": {
+    "type": "command",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ~/.claude/statusline.ps1"
+  },
+{{- end }}
+  "outputStyle": "Concise",
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": [
@@ -79,11 +81,10 @@
       "Nurturing the solution",
       "Wrapping this up with a bow"
     ]
-  }
-{{- if eq .chezmoi.os "windows" }},
-  "statusLine": {
-    "type": "command",
-    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ~/.claude/statusline.ps1"
-  }
-{{- end }}
+  },
+  "effortLevel": "medium",
+  "autoCompactWindow": 1000000,
+  "askUserQuestionTimeout": "never",
+  "idleCompaction": false,
+  "extraKnownMarketplaces": {}
 }
