@@ -63,11 +63,27 @@ F12::Run, C:\Users\splin\scoop\apps\cmder\current\Cmder.exe, %TerminalDir%
 
 
 ; Win+S - smartgit
-#S::Run, C:\Users\splin\scoop\apps\smartgit\current\bin\smartgit.exe, C:\Users\splin\scoop\apps\smartgit\current\bin
+#S::RunOrActivate("C:\Users\splin\scoop\apps\smartgit\current\bin\smartgit.exe", "SmartGit")
 
 
 ; Win+Z - zed
 #Z::Run, C:\Users\splin\scoop\apps\zed\current\Zed.exe, %ZedDir%
+
+
+; Starts the app in its own folder, or switches to its window if it's already running
+; title is a part of the window title, so that the app's hidden helper windows don't match
+RunOrActivate(path, title) {
+    SplitPath, path, exe, dir
+    Process, Exist, %exe%
+    if (!ErrorLevel) {
+        Run, "%path%", %dir%
+        return
+    }
+
+    ; Finds the window on other virtual desktops too
+    DetectHiddenWindows, On
+    WinActivate, %title% ahk_exe %exe%
+}
 
 
 ; Pause - pause and inc speed twice
