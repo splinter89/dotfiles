@@ -2,7 +2,6 @@
 
 ## Disabled
 
-- Fandom redirect
-- Intercept shortcuts
-- X redirect
-- Youtube > disable spacebar scrolling
+- fandom-redirect
+- intercept-shortcuts
+- youtube-disable-spacebar-scrolling

@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         GitHub > compare commit to HEAD
+// @name         github-compare (compare commit to HEAD)
 // @namespace    local
 // @version      1.0
 // @description  Adds a "Compare to HEAD" button next to "Browse files" on commit pages

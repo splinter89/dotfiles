@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Youtube > disable spacebar scrolling
+// @name         youtube-disable-spacebar-scrolling
 // @namespace    http://tampermonkey.net/
 // @version      0.2
 // @description  Disables spacebar scrolling and forces it to pause the video instead

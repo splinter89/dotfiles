@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Fandom redirect
+// @name         fandom-redirect
 // @description  To antifandom
 // @version      0.1
 // @match        https://*.fandom.com/wiki/*

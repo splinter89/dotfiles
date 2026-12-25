@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Youtube > watch later
+// @name         youtube-watch-later
 // @version      1.0.0
 // @description  Adds buttons to "watch later" playlist with clean URLs to each video
 // @match        https://www.youtube.com/playlist?list=WL

@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name       Intercept shortcuts
+// @name       intercept-shortcuts
 // @description Stops websites from hijacking keyboard shortcuts.
 // @version    0.6
 // @match      *://*/*

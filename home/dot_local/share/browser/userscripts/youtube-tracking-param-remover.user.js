@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Youtube > tracking param remover
+// @name         youtube-tracking-param-remover
 // @namespace    YTParams
 // @namespace    http://tampermonkey.net/
 // @version      1.0.0

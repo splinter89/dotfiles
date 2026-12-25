@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Wikipedia > image UTM remover
+// @name         wiki-image-utm-remover
 // @namespace    http://tampermonkey.net/
 // @version      1.0.0
 // @description  Removes utm_* params from image src/srcset on Wikipedia

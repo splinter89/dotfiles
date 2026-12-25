@@ -1,6 +1,6 @@
 // ==UserScript==
-// @name         X redirect
-// @description  x.com to xcancel.com
+// @name         x-redirect
+// @description  x.com to one of Nitter frontends
 // @version      0.1
 // @match        https://x.com/*
 // @icon         https://icons.duckduckgo.com/ip2/x.com.ico
@@ -10,7 +10,7 @@
     'use strict';
 
 	const a = location.href;
-    const b = a.replace('x.com', 'xcancel.com');
+    const b = a.replace('x.com', 'teapawt.org');
     if (a !== b) {
         location.href = b;
     }
