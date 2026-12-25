@@ -1,0 +1,18 @@
+# Points the SmartGit taskbar pin to "current" and gives it the versioned taskbar ID that SmartGit uses. Re-runs when the version changes.
+# SmartGit version: {{ range (include (joinPath .chezmoi.workingTree "packages/scoop.json") | fromJson).apps }}{{ if eq .Name "smartgit" }}{{ .Version }}{{ end }}{{ end }}
+$ErrorActionPreference = 'Stop'
+$link = "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\SmartGit.lnk"
+$app = "$HOME\scoop\apps\smartgit\current"
+
+# Windows has no supported way to create the pin from a script, so it has to be pinned by hand first
+if (Test-Path $link) {
+    $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+    $lnk.TargetPath = "$app\bin\smartgit.exe"
+    $lnk.WorkingDirectory = "$app\bin"
+    $lnk.Save()
+
+    # Must equal the ID that the running SmartGit sets for itself
+    $id = "SmartGit-$(@((Get-Item $app).Target)[0])"
+    $ahk = Start-Process "$env:ProgramFiles\AutoHotkey\AutoHotkey.exe" -Wait -PassThru -ArgumentList "`"$HOME\.local\bin\set_link_appid.ahk`" `"$link`" `"$id`""
+    if ($ahk.ExitCode) { throw "Can't set the taskbar ID of $link" }
+}

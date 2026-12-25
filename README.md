@@ -51,7 +51,9 @@ Personal machine setup with `chezmoi` and secrets encrypted with `age`.
      ```powershell
      git clone git@github.com:splinter89/mindwtr.git "$env:APPDATA\mindwtr"
      ```
-   - Register SmartGit with the license from `~/bunker/misc/smartgit.lic`.
+   - SmartGit
+      - Register with the license from `~/bunker/misc/smartgit.lic`.
+      - Pin the app to the taskbar by hand (it should use the fixed version path instead of "current"), future app updates will auto-update the pin.
    - Copy the Equalizer APO files from `~/bunker/misc/equalizer-apo` into `C:\Program Files\EqualizerAPO\config`.
    - Notepad4 in `C:\Program Files\Notepad2`
       - To install or update, download the 64-bit zip from [scoop's manifest](https://github.com/ScoopInstaller/Extras/blob/master/bucket/notepad4.json) and check its hash, then copy its files except `*.ini-default`.
